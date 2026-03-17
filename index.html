@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JU Peishan, Sherin | Resume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --ink-light: #4a4a6a;
+    --ink-muted: #8888aa;
+    --accent: #c8923a;
+    --accent-light: #f0e0c8;
+    --bg: #faf8f5;
+    --bg-card: #ffffff;
+    --line: #e8e4de;
+    --tag-bg: #f0ede8;
+    --serif-en: 'DM Serif Display', Georgia, serif;
+    --sans-en: 'DM Sans', sans-serif;
+    --serif-zh: 'Noto Serif SC', 'Songti SC', serif;
+    --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--sans-en);
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  body.zh { font-family: var(--serif-zh); }
+
+  /* ── Language Toggle ── */
+  .lang-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 0;
+    display: flex;
+    justify-content: center;
+    backdrop-filter: blur(8px);
+  }
+
+  .lang-toggle {
+    display: flex;
+    border: 1.5px solid var(--accent);
+    border-radius: 100px;
+    overflow: hidden;
+    background: var(--bg);
+  }
+
+  .lang-btn {
+    padding: 7px 28px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--accent);
+    transition: var(--transition);
+    font-family: var(--sans-en);
+  }
+
+  .lang-btn.active {
+    background: var(--accent);
+    color: white;
+  }
+
+  /* ── Language visibility ── */
+  /* Default: hide all lang-specific elements */
+  .en, .zh { display: none; }
+  /* Show block-level elements */
+  body.en-mode .en { display: block; }
+  body.zh-mode .zh { display: block; }
+  /* Show inline elements */
+  body.en-mode span.en { display: inline; }
+  body.zh-mode span.zh { display: inline; }
+  body.en-mode li.en { display: list-item; }
+  body.zh-mode li.zh { display: list-item; }
+  /* Activity rows that are zh-only */
+  .row-zh { display: none !important; }
+  body.zh-mode .row-zh { display: flex !important; }
+
+  /* ── Header ── */
+  .header {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 56px 32px 40px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .header-name {
+    font-family: var(--serif-en);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 400;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  body.zh-mode .header-name { font-family: var(--serif-zh); }
+
+  .header-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    font-size: 13.5px;
+    color: var(--ink-light);
+    align-items: center;
+  }
+
+  .header-contacts a {
+    color: var(--ink-light);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.2s;
+  }
+
+  .header-contacts a:hover { color: var(--accent); }
+
+  .contact-plain {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--ink-light);
+  }
+
+  .contact-icon {
+    width: 15px;
+    height: 15px;
+    opacity: 0.6;
+    flex-shrink: 0;
+  }
+
+  /* ── Layout ── */
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 32px 80px;
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 40px 48px;
+  }
+
+  .main-col { grid-column: 1; }
+  .side-col { grid-column: 2; }
+
+  /* ── Section ── */
+  .section { margin-bottom: 28px; }
+
+  .section-title {
+    font-family: var(--serif-en);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  body.zh-mode .section-title {
+    font-family: var(--serif-zh);
+    font-size: 14px;
+    letter-spacing: 0.25em;
+  }
+
+  .section-title::before {
+    content: '';
+    display: inline-block;
+    width: 18px;
+    height: 2px;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* ── Entry ── */
+  .entry { margin-bottom: 26px; }
+  .entry:last-child { margin-bottom: 0; }
+
+  .entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 2px;
+    flex-wrap: wrap;
+  }
+
+  .entry-title {
+    font-weight: 600;
+    font-size: 14.5px;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  body.zh-mode .entry-title { font-size: 14px; }
+
+  .entry-org {
+    font-size: 13px;
+    color: var(--ink-light);
+    font-style: italic;
+    margin-bottom: 2px;
+  }
+
+  body.zh-mode .entry-org { font-style: normal; }
+
+  .entry-meta {
+    font-size: 12px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .entry-bullets {
+    list-style: none;
+    padding: 0;
+  }
+
+  .entry-bullets li {
+    font-size: 13.5px;
+    color: var(--ink-light);
+    padding-left: 16px;
+    position: relative;
+    margin-bottom: 5px;
+    line-height: 1.6;
+  }
+
+  body.zh-mode .entry-bullets li { font-size: 13px; }
+
+  .entry-bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 11px;
+    top: 3px;
+  }
+
+  /* ── Education ── */
+  .edu-entry {
+    margin-bottom: 22px;
+    padding-left: 16px;
+    border-left: 2px solid var(--line);
+    transition: border-color 0.2s;
+  }
+
+  .edu-entry:hover { border-left-color: var(--accent); }
+
+  .edu-degree {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--ink);
+  }
+
+  .edu-school {
+    font-size: 13.5px;
+    color: var(--ink-light);
+    margin-bottom: 3px;
+  }
+
+  .edu-gpa {
+    display: inline-block;
+    font-size: 12px;
+    background: var(--accent-light);
+    color: var(--accent);
+    padding: 2px 9px;
+    border-radius: 100px;
+    margin-bottom: 5px;
+    font-weight: 600;
+  }
+
+  .edu-courses {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    line-height: 1.6;
+    margin-top: 4px;
+  }
+
+  /* ── Publication ── */
+  .pub-entry {
+    margin-bottom: 16px;
+    padding: 14px 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--ink-light);
+    line-height: 1.6;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .pub-entry:hover {
+    border-color: var(--accent);
+    box-shadow: 0 2px 12px rgba(200,146,58,0.1);
+  }
+
+  .pub-status {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 2px 8px;
+    border-radius: 100px;
+    margin-left: 6px;
+  }
+
+  .pub-status.rnr { background: #fff0e0; color: #c8923a; }
+  .pub-status.wip { background: #e8f0ff; color: #5577cc; }
+  .pub-status.conf { background: #e8f5ee; color: #3a8a5c; }
+  .pub-name { font-weight: 600; color: var(--ink); }
+
+  /* ── Skills ── */
+  .skill-group { margin-bottom: 20px; }
+
+  .skill-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 8px;
+  }
+
+  body.zh-mode .skill-label {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    font-family: var(--serif-zh);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .tag {
+    font-size: 12px;
+    padding: 3px 10px;
+    background: var(--tag-bg);
+    color: var(--ink-light);
+    border-radius: 4px;
+    font-weight: 500;
+  }
+
+  /* ── Activity rows ── */
+  .activity-item {
+    font-size: 13.5px;
+    color: var(--ink-light);
+    padding: 0;
+    margin-bottom: 10px;
+    line-height: 1.5;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+
+  .activity-item:last-child { margin-bottom: 0; }
+
+  .activity-date {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    flex-shrink: 0;
+    width: 80px;
+  }
+
+  /* ── Footer ── */
+  .page-footer {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 20px 32px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--ink-muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* ── Animation ── */
+  .section {
+    animation: fadeUp 0.4s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 680px) {
+    .page {
+      grid-template-columns: 1fr;
+      padding: 24px 18px 60px;
+    }
+    .main-col, .side-col { grid-column: 1; }
+    .header { padding: 36px 18px 28px; }
+    .side-col { order: -1; }
+  }
+</style>
+</head>
+<body class="en-mode">
+
+<!-- Language Bar -->
+<div class="lang-bar">
+  <div class="lang-toggle">
+    <button class="lang-btn active" id="btn-en" onclick="setLang('en')">English</button>
+    <button class="lang-btn" id="btn-zh" onclick="setLang('zh')">中文</button>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-name">
+    <span class="en">JU Peishan, Sherin</span>
+    <span class="zh">鞠佩珊</span>
+  </div>
+  <div class="header-contacts">
+    <span class="contact-plain">
+      <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.26h3a2 2 0 0 1 2 1.72c.13.96.35 1.9.66 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.08 6.08l1.81-1.81a2 2 0 0 1 2.11-.45c.91.31 1.85.53 2.81.66A2 2 0 0 1 22 16.92z"/></svg>
+      (852) 8496-3826
+    </span>
+    <span class="contact-plain">
+      <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.26h3a2 2 0 0 1 2 1.72c.13.96.35 1.9.66 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.08 6.08l1.81-1.81a2 2 0 0 1 2.11-.45c.91.31 1.85.53 2.81.66A2 2 0 0 1 22 16.92z"/></svg>
+      (86) 187-6633-1887
+    </span>
+    <a href="mailto:peishanju@gmail.com">
+      <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      peishanju@gmail.com
+    </a>
+    <a href="mailto:sherin_ju@connect.hku.hk">
+      <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      sherin_ju@connect.hku.hk
+    </a>
+  </div>
+</header>
+
+<!-- Page Grid -->
+<div class="page">
+
+  <!-- MAIN COLUMN -->
+  <div class="main-col">
+
+    <!-- EDUCATION -->
+    <div class="section">
+      <div class="section-title">
+        <span class="en">Education</span>
+        <span class="zh">教育背景</span>
+      </div>
+
+      <div class="edu-entry">
+        <div class="edu-degree">
+          <span class="en">Master of Arts — Hong Kong History</span>
+          <span class="zh">文学硕士 — 香港史 / 中国史</span>
+        </div>
+        <div class="edu-school">
+          <span class="en">The University of Hong Kong (HKU) &nbsp;·&nbsp; Sep 2025 – Jun 2026</span>
+          <span class="zh">香港大学 &nbsp;·&nbsp; 2025.09 – 2026.07</span>
+        </div>
+        <span class="edu-gpa">cGPA 3.78 / 4.30</span>
+        <div class="edu-courses">
+          <span class="en">Historical Research Methods · Education · Gender · Health &amp; Medicine · Religion in Hong Kong History</span>
+          <span class="zh">香港历史 · 历史研究方法 · 性别研究 · 教育 · 宗教 · 健康与医学</span>
+        </div>
+      </div>
+
+      <div class="edu-entry">
+        <div class="edu-degree">
+          <span class="en">BBA (Hons) in Accounting — First Class Honours</span>
+          <span class="zh">工商管理学士（荣誉）— 会计学（一等荣誉学位）</span>
+        </div>
+        <div class="edu-school">
+          <span class="en">Beijing Normal – Hong Kong Baptist University (BNBU) &nbsp;·&nbsp; Sep 2020 – Jun 2024</span>
+          <span class="zh">北师香港浸会大学 &nbsp;·&nbsp; 2020.09 – 2024.06</span>
+        </div>
+        <span class="edu-gpa">cGPA 3.55 / 4.00</span>
+        <div class="edu-courses">
+          <span class="en">Second-class Scholarship 2020–21 &amp; 2021–22 · Accounting · Financial Management · Auditing · Taxation · Company Law · Business Statistics · Python · Calculus</span>
+          <span class="zh">2020–2021、2021–2022 二等奖学金 · 会计学 · 金融管理 · 审计 · 税法 · 公司法 · 统计学 · 微积分 · 计算机应用</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESEARCH -->
+    <div class="section">
+      <div class="section-title">
+        <span class="en">Research Experience</span>
+        <span class="zh">项目 / 科研经历</span>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">
+            <span class="en">Research Assistant</span>
+            <span class="zh">研究助理</span>
+          </div>
+          <div class="entry-meta">
+            <span class="en">Dec 2025 – Feb 2026</span>
+            <span class="zh">2025.12 – 2026.02</span>
+          </div>
+        </div>
+        <div class="entry-org">
+          <span class="en">Peking University — School of Economics &nbsp;·&nbsp; Remote</span>
+          <span class="zh">北京大学经济学院 &nbsp;·&nbsp; 远程</span>
+        </div>
+        <ul class="entry-bullets">
+          <li class="en">Digitised Ming–Qing gazetteers and archival sources; built commodity- and county-level datasets for 400+ counties across 8 provinces along the Grand Canal</li>
+          <li class="zh">整理明清地方志及档案史料，进行数字化处理，构建京杭大运河沿线8省超400县历史贸易数据库</li>
+          <li class="en">Applied NLP text processing and GIS spatial analysis to construct structured datasets</li>
+          <li class="zh">结合NLP与GIS方法，构建商品—县级层面的结构化数据集</li>
+          <li class="en">Analysed Grand Canal trade networks and the Sichuan-Tuyi policy's impact on regional markets</li>
+          <li class="zh">参与大运河贸易网络与"随船土宜"政策影响研究，分析区域市场结构</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">
+            <span class="en">Research Assistant</span>
+            <span class="zh">研究助理</span>
+          </div>
+          <div class="entry-meta">
+            <span class="en">Aug 2025 – Jan 2026</span>
+            <span class="zh">2025.08 – 2026.01</span>
+          </div>
+        </div>
+        <div class="entry-org">
+          <span class="en">Renmin University of China — School of Finance &nbsp;·&nbsp; Remote</span>
+          <span class="zh">中国人民大学金融学院 &nbsp;·&nbsp; 远程</span>
+        </div>
+        <ul class="entry-bullets">
+          <li class="en">Collected and merged large-scale firm investment and patent datasets using Python</li>
+          <li class="zh">使用Python采集并整合上市公司机构投资与专利数据，构建企业层面研究数据库</li>
+          <li class="en">Cleaned data, constructed variables, and built firm-level panel datasets spanning 23 years</li>
+          <li class="zh">数据清洗、变量构建与面板数据整理，独立完成跨23年时间跨度的大规模数据匹配</li>
+          <li class="en">Supported research on institutional investors and corporate innovation</li>
+          <li class="zh">协助开展机构投资者与企业创新相关研究</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">
+            <span class="en">Research Assistant</span>
+            <span class="zh">研究助理</span>
+          </div>
+          <div class="entry-meta">
+            <span class="en">Apr 2024 – Jul 2025</span>
+            <span class="zh">2024.04 – 2025.07</span>
+          </div>
+        </div>
+        <div class="entry-org">
+          <span class="en">University of Singapore &nbsp;·&nbsp; Remote</span>
+          <span class="zh">新加坡国立大学 &nbsp;·&nbsp; 远程</span>
+        </div>
+        <ul class="entry-bullets">
+          <li class="en">Validated OpenAI LLM outputs for accuracy and consistency</li>
+          <li class="zh">负责对OpenAI大语言模型输出结果进行准确性与一致性验证</li>
+          <li class="en">Conducted statistical analysis on workplace communication datasets</li>
+          <li class="zh">运用统计方法对职场沟通数据进行分析与整理</li>
+          <li class="en">Supported research on language framing, employee engagement, and retention</li>
+          <li class="zh">参与语言表达方式对员工参与度与留任意愿影响的研究</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">
+            <span class="en">Research Assistant</span>
+            <span class="zh">研究助理</span>
+          </div>
+          <div class="entry-meta">
+            <span class="en">Mar 2025 – Jun 2025</span>
+            <span class="zh">2025.03 – 2025.06</span>
+          </div>
+        </div>
+        <div class="entry-org">
+          <span class="en">BNBU — Department of Business Administration &nbsp;·&nbsp; Remote</span>
+          <span class="zh">北师香港浸会大学工商管理学系 &nbsp;·&nbsp; 远程</span>
+        </div>
+        <ul class="entry-bullets">
+          <li class="en">Reviewed 100+ academic articles weekly; processed firm-level panel data with regression models</li>
+          <li class="zh">每周梳理100余篇文献；处理企业层面面板数据并运用回归模型评估政治立场对成本弹性的影响</li>
+          <li class="en">Conducted qualitative analysis and organized survey questionnaires</li>
+          <li class="zh">协助识别定性分析方法，参与调查问卷结构设计</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- WORK EXPERIENCE -->
+    <div class="section">
+      <div class="section-title">
+        <span class="en">Work Experience</span>
+        <span class="zh">实习经验</span>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">
+            <span class="en">English Tutor (IELTS)</span>
+            <span class="zh">英语助教（雅思）</span>
+          </div>
+          <div class="entry-meta">
+            <span class="en">Dec 2024 – Jun 2025</span>
+            <span class="zh">2024.12 – 2025.06</span>
+          </div>
+        </div>
+        <div class="entry-org">
+          <span class="en">New Channel International Education Group &nbsp;·&nbsp; Qingdao</span>
+          <span class="zh">青岛新航道语言培训学校 &nbsp;·&nbsp; 青岛</span>
+        </div>
+        <ul class="entry-bullets">
+          <li class="en">Delivered one-to-one IELTS tutoring in grammar, vocabulary, and writing; reviewed 100+ student essays</li>
+          <li class="zh">开展一对一雅思教学，辅导语法、词汇与写作，累计批改作文上百篇</li>
+          <li class="en">Designed personalized study plans and tracked individual progress</li>
+          <li class="zh">根据学生基础制定个性化学习计划并跟踪学习进度</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">
+            <span class="en">Financial Assistant</span>
+            <span class="zh">财务助理</span>
+          </div>
+          <div class="entry-meta">
+            <span class="en">Jun 2023 – Sep 2023</span>
+            <span class="zh">2023.06 – 2023.09</span>
+          </div>
+        </div>
+        <div class="entry-org">
+          <span class="en">Qingdao Yixin Medical Technology Co., Ltd. &nbsp;·&nbsp; Qingdao</span>
+          <span class="zh">青岛益信医疗科技有限公司 &nbsp;·&nbsp; 青岛</span>
+        </div>
+        <ul class="entry-bullets">
+          <li class="en">Produced investment and financing trend report using time-series analysis and visualization in Excel/Python (20+ firms)</li>
+          <li class="zh">利用Excel与Python进行时间序列分析，分析超20家企业数据，撰写医疗行业投融资趋势报告</li>
+          <li class="en">Maintained financial records and supervised inventory control</li>
+          <li class="zh">协助维护公司财务记录与账目整理，监督库存管理流程</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">
+            <span class="en">Financial Assistant</span>
+            <span class="zh">财务助理</span>
+          </div>
+          <div class="entry-meta">
+            <span class="en">Jun 2022 – Sep 2022</span>
+            <span class="zh">2022.06 – 2022.09</span>
+          </div>
+        </div>
+        <div class="entry-org">
+          <span class="en">Rizhao XinLanShan Financial Investment Group Co., Ltd. &nbsp;·&nbsp; Rizhao</span>
+          <span class="zh">日照新岚山财金投资集团有限公司 &nbsp;·&nbsp; 日照</span>
+        </div>
+        <ul class="entry-bullets">
+          <li class="en">Evaluated market investment trends via statistical modelling and Excel scenario simulations</li>
+          <li class="zh">通过统计模型与Excel情景模拟分析市场投资趋势</li>
+          <li class="en">Collected and analysed NPV and ESG data from regulatory and financial databases</li>
+          <li class="zh">从监管与金融数据库收集NPV与ESG数据，进行数据整理与基础分析，支持投资决策</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">
+            <span class="en">Auditing Assistant</span>
+            <span class="zh">审计助理</span>
+          </div>
+          <div class="entry-meta">
+            <span class="en">Jan 2024 – Mar 2024</span>
+            <span class="zh">2024.01 – 2024.03</span>
+          </div>
+        </div>
+        <div class="entry-org">
+          <span class="en">Lanshan Yuntong Water Service Co., Ltd. &nbsp;·&nbsp; Rizhao</span>
+          <span class="zh">日照岚山云通水务有限公司 &nbsp;·&nbsp; 日照</span>
+        </div>
+        <ul class="entry-bullets">
+          <li class="en">Evaluated key environmental determinants via correlation analysis; authored 20-page research report</li>
+          <li class="zh">通过相关性分析识别关键环境影响因素，独立完成20页研究报告</li>
+          <li class="en">Participated in quarterly audits; compiled and analysed balance sheets and cash flow statements</li>
+          <li class="zh">协助完成公司季度审计，整理并分析资产负债表、现金流量表等财务数据</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">
+            <span class="en">Layout Designer &amp; Content Editor</span>
+            <span class="zh">宣传干事</span>
+          </div>
+          <div class="entry-meta">
+            <span class="en">Jun 2021 – Jun 2023</span>
+            <span class="zh">2021.06 – 2023.06</span>
+          </div>
+        </div>
+        <div class="entry-org">
+          <span class="en">BNBU Personal Growth &amp; Counseling Center &nbsp;·&nbsp; Zhuhai</span>
+          <span class="zh">北师香港浸会大学个人成长与心理咨询中心 &nbsp;·&nbsp; 珠海</span>
+        </div>
+        <ul class="entry-bullets">
+          <li class="en">Designed promotional posters and wrote ~30 articles on mental health for WeChat Official Account</li>
+          <li class="zh">设计心理健康主题海报并撰写约30篇推送文章；负责微信公众号内容编辑与排版</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- WORKING PAPERS -->
+    <div class="section">
+      <div class="section-title">
+        <span class="en">Working Papers</span>
+        <span class="zh">学术论文</span>
+      </div>
+
+      <div class="pub-entry">
+        Jun, K., Hu, Z. H., <span class="pub-name">Ju, P.</span>, &amp; Wang, Z. N. (2025). Leading with Levity: Unpacking the Impact of Leader Humor on Employee Prosocial Behavior through Identification and Justice Perceptions. EURAM Conference, Florence, Italy. <span class="pub-status conf">Presentation</span>
+      </div>
+
+      <div class="pub-entry">
+        Jun, K., &amp; <span class="pub-name">Ju, P.</span> (2026). Pathways of Authentic Leadership to Workplace Deviance: Trust in Leadership and Organizational Justice as Relational Mechanisms. Journal of Managerial Psychology. <span class="pub-status rnr">R&amp;R decision</span>
+      </div>
+
+      <div class="pub-entry">
+        Jun, K., &amp; <span class="pub-name">Ju, P.</span> Impact of Leader Humor on Pro-organizational Behavior: Roles of Identification and Self Enhancement Motive. Journal of Managerial Psychology. <span class="pub-status wip">Work in progress</span>
+      </div>
+    </div>
+
+    <!-- LEADERSHIP -->
+    <div class="section">
+      <div class="section-title">
+        <span class="en">Leadership &amp; Activities</span>
+        <span class="zh">领导力 / 校内活动</span>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">
+            <span class="en">Team Leader — L'Oréal BRANDSTORM 2022</span>
+            <span class="zh">小组组长 — 欧莱雅 BRANDSTORM 2022</span>
+          </div>
+          <div class="entry-meta">2022.04</div>
+        </div>
+        <ul class="entry-bullets">
+          <li class="en">Led 300-respondent consumer survey on pure plant hair dye concept; developed integrated SWOT/PEST marketing plan</li>
+          <li class="zh">主导300份消费者调研问卷，制定基于SWOT与PEST分析的整合营销方案</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">
+            <span class="en">Team Leader — "I Am the Planner" Design Competition</span>
+            <span class="zh">小组组长 — "我是策划人"设计大赛</span>
+          </div>
+          <div class="entry-meta">2021.11</div>
+        </div>
+        <ul class="entry-bullets">
+          <li class="en">2nd Prize — Constructed a complete activity based on a specific thesis; participated in roadshow presentation</li>
+          <li class="zh">二等奖 — 基于特定论题设计完整活动方案，参与路演展示</li>
+        </ul>
+      </div>
+
+      <div class="activity-item row-zh">
+        <span class="activity-date">2021 – 2023</span>
+        <span>北师香港浸会大学会计专学 秘书部部长</span>
+      </div>
+      <div class="activity-item row-zh">
+        <span class="activity-date">2021 – 2022</span>
+        <span>北师香港浸会大学概帮慈善社 财务部干事</span>
+      </div>
+    </div>
+
+  </div><!-- /main-col -->
+
+  <!-- SIDE COLUMN -->
+  <div class="side-col">
+
+    <!-- ZH only: party + DOB above skills -->
+    <div class="section" id="zh-info" style="display:none;">
+      <div class="tags">
+        <span class="tag">中共党员</span>
+        <span class="tag">出生: 2002年4月</span>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <div class="section">
+      <div class="section-title">
+        <span class="en">Skills</span>
+        <span class="zh">个人技能</span>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-label">
+          <span class="en">Languages</span>
+          <span class="zh">语言能力</span>
+        </div>
+        <div class="tags">
+          <span class="tag"><span class="en">Mandarin (Native)</span><span class="zh">普通话（母语）</span></span>
+          <span class="tag"><span class="en">English (IELTS 6.5)</span><span class="zh">英语（雅思 6.5）</span></span>
+          <span class="tag"><span class="en">Cantonese</span><span class="zh">粤语</span></span>
+          <span class="tag"><span class="en">French</span><span class="zh">法语</span></span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-label">
+          <span class="en">Data &amp; Programming</span>
+          <span class="zh">数据 / 编程</span>
+        </div>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">Stata</span>
+          <span class="tag">SPSS</span>
+          <span class="tag">SQL</span>
+          <span class="tag">QGIS</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-label">
+          <span class="en">Office &amp; Finance</span>
+          <span class="zh">办公 / 财务</span>
+        </div>
+        <div class="tags">
+          <span class="tag">MS Word</span>
+          <span class="tag">MS Excel</span>
+          <span class="tag">MS PPT</span>
+          <span class="tag">Access</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-label">
+          <span class="en">Design &amp; Content</span>
+          <span class="zh">设计 / 内容</span>
+        </div>
+        <div class="tags">
+          <span class="tag">Canva</span>
+          <span class="tag">Photoshop</span>
+          <span class="tag"><span class="en">XIUMI</span><span class="zh">秀米</span></span>
+          <span class="tag"><span class="en">WeChat OA</span><span class="zh">公众号</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Certifications -->
+    <div class="section">
+      <div class="section-title">
+        <span class="en">Certifications</span>
+        <span class="zh">证书</span>
+      </div>
+      <ul class="entry-bullets" style="margin-top:4px">
+        <li class="en">Microsoft Technology Associate — Python Programming</li>
+        <li class="zh">微软技术助理认证 — Python 编程</li>
+        <li class="en">American Heart Association-Heartsaver First Aid CPR AED</li>
+        <li class="zh">美国心脏协会急救 CPR AED 证书</li>
+        <li class="en">National Piano Grade Examination — Level 10</li>
+        <li class="zh">全国钢琴等级考试 — 十级</li>
+      </ul>
+    </div>
+
+  </div><!-- /side-col -->
+
+</div><!-- /page -->
+
+<footer class="page-footer">
+  <span>
+    <span class="en">JU Peishan, Sherin &nbsp;·&nbsp; 鞠佩珊</span>
+    <span class="zh">鞠佩珊 &nbsp;·&nbsp; JU Peishan, Sherin</span>
+  </span>
+  <span style="color:var(--accent)">peishanju@gmail.com</span>
+</footer>
+
+<script>
+  function setLang(lang) {
+    if (lang === 'zh') {
+      document.body.className = 'zh-mode';
+      document.getElementById('btn-en').classList.remove('active');
+      document.getElementById('btn-zh').classList.add('active');
+      document.getElementById('zh-info').style.display = 'block';
+    } else {
+      document.body.className = 'en-mode';
+      document.getElementById('btn-en').classList.add('active');
+      document.getElementById('btn-zh').classList.remove('active');
+      document.getElementById('zh-info').style.display = 'none';
+    }
+  }
+</script>
+</body>
+</html>
